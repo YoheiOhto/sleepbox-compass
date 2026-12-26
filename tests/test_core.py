@@ -5,7 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pokesleep_box.core import absolute_role_scores, build_team_plans, canonical_uid, connect, decide, import_individuals, load_dashboard
+from pokesleep_box.core import (absolute_role_scores, build_team_plans, canonical_uid, connect,
+                                decide, import_individuals, load_dashboard, load_team_plan_members,
+                                team_plan_members)
 from pokesleep_box.render import render_site
 from pokesleep_box.localization import names, normalize_individual, to_english, to_japanese
 from pokesleep_box.ingest import audit, ingest_path, render_review
@@ -789,3 +791,69 @@ class SendNeedsScoreAndEnergyTests(unittest.TestCase):
         self.assertGreater(row["energy_score"], 75)
         self.assertEqual(row["energy_by_level"], {"50": 29000.0, "60": 36000.0})
         self.assertIsNone(row["team_support"])
+
+    def test_team_plan_members_are_protected_even_when_beaten_or_low(self):
+        import_individuals(self.db, [
+            # Strongest peer: stays keep even when in a team.
+            self.item(1, berry=3000, e50=30000),
+            # Beaten by x-1 on both score and energy, but enters a team -> protected.
+            self.item(2, berry=2000, e50=20000),
+            # Beaten by x-1 and NOT in any team -> send.
+            self.item(3, berry=1800, e50=18000),
+            # Below 50 on both score and energy, but enters a team -> protected.
+            self.item(4, berry=100, e50=3000),
+        ])
+        uids = {row["display_name"]: row["uid"] for row in self.db.execute(
+            "SELECT display_name, uid FROM individual")}
+        plans = {
+            "plans": [
+                {"island": "ウノハナ雪原", "mode": "50",
+                 "members": [{"uid": uids["x-1"]}, {"uid": uids["x-2"]}]},
+                {"island": "ウノハナ雪原", "mode": "60",
+                 "members": [{"uid": uids["x-1"]}, {"uid": uids["x-2"]}]},
+                {"island": "ラピスラズリ湖畔", "mode": "50",
+                 "members": [{"uid": uids["x-4"]}]},
+            ]
+        }
+        members = team_plan_members(plans)
+        self.assertEqual(members[uids["x-2"]], ["ウノハナ雪原（Lv50・Lv60）"])
+        result = self.verdicts(team_members=members)
+        self.assertEqual(result["x-1"][0], "keep")
+        self.assertEqual(result["x-2"][0], "protected")
+        self.assertIn("ウノハナ雪原（Lv50・Lv60）", result["x-2"][1])
+        self.assertEqual(result["x-3"][0], "send")
+        self.assertEqual(result["x-4"][0], "protected")
+        self.assertIn("ラピスラズリ湖畔（Lv50）", result["x-4"][1])
+
+    def test_load_team_plan_members_handles_missing_and_valid_files(self):
+        missing = Path(self.tmp.name) / "missing.json"
+        self.assertEqual(load_team_plan_members(missing), {})
+        self.assertEqual(load_team_plan_members(None), {})
+        valid = Path(self.tmp.name) / "teams.json"
+        valid.write_text(json.dumps({
+            "plans": [{"island": "トープ洞窟", "mode": "current", "members": [{"uid": "u1"}]}]
+        }, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(load_team_plan_members(valid), {"u1": ["トープ洞窟（現在）"]})
+
+    def test_rendered_dashboard_exposes_protected_team_view_and_verdict_badge(self):
+        import_individuals(self.db, [
+            self.item(1, berry=3000, e50=30000),
+            self.item(2, berry=2000, e50=20000),
+        ])
+        uids = {row["display_name"]: row["uid"] for row in self.db.execute(
+            "SELECT display_name, uid FROM individual")}
+        decide(self.db, team_members={uids["x-2"]: ["ウノハナ雪原（Lv50・Lv60）"]})
+        out = Path(self.tmp.name) / "site"
+        out.mkdir()
+        render_site(load_dashboard(self.db), out)
+        html = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("protected-list", html)
+        self.assertIn("編成候補のため保護", html)
+        self.assertIn("編成候補で保護", html)
+        self.assertIn("verdictBadgeLabel", html)
+        self.assertIn("BERRY_TYPES", html)
+        self.assertIn("berryLabel", html)
+        self.assertIn("soloEnergyForBerries", html)
+        self.assertIn("final_berry", html)
+        self.assertIn("capture-island", html)
+        self.assertIn("ウノハナ雪原（Lv50・Lv60）", html)

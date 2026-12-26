@@ -38,7 +38,9 @@ CREATE TABLE IF NOT EXISTS individual (
   -- Why the last SP check left the row unverified, e.g. an SP mismatch.
   sp_flag TEXT,
   -- How `sync` corrected the read, e.g. 「Lv 16→14（SPで補正）」.
-  repair_note TEXT
+  repair_note TEXT,
+  -- 1 when marked as a shiny Pokemon (protected from 'send' verdict).
+  shiny INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS evaluation (

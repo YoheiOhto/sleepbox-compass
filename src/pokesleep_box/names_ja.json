@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Neroli’s Lab pokemon keys + National Pokédex Japanese names",
-    "nerolis_commit": "8a6566c5e824db51e9939e2929d3734c38de11f8"
+    "nerolis_commit": "146d4c2e6fd1772605e6d53228f3663567dc4527"
   },
   "species": {
     "ABOMASNOW": "ユキノオー",
@@ -12,6 +12,7 @@
     "AMPHAROS": "デンリュウ",
     "ARBOK": "アーボック",
     "ARCANINE": "ウインディ",
+    "ARCANINE_HISUIAN": "ウインディ（ヒスイのすがた）",
     "ARON": "ココドラ",
     "BAGON": "タツベイ",
     "BANETTE": "ジュペッタ",
@@ -89,7 +90,7 @@
     "GLACEON": "グレイシア",
     "GOLDUCK": "ゴルダック",
     "GOLEM": "ゴローニャ",
-    "GOURGEIST_JUMBO": "アゴジムシ（とくだいサイズ）",
+    "GOURGEIST_JUMBO": "パンプジン（とくだいサイズ）",
     "GOURGEIST_LARGE": "パンプジン（おおきいサイズ）",
     "GOURGEIST_MEDIUM": "パンプジン（ふつうのサイズ）",
     "GOURGEIST_SMALL": "パンプジン（ちいさいサイズ）",
@@ -97,6 +98,7 @@
     "GROTLE": "ハヤシガメ",
     "GROVYLE": "ジュプトル",
     "GROWLITHE": "ガーディ",
+    "GROWLITHE_HISUIAN": "ガーディ（ヒスイのすがた）",
     "GRUBBIN": "アゴジムシ",
     "GULPIN": "ゴクリン",
     "HAPPINY": "ピンプク",
@@ -167,7 +169,7 @@
     "PRIMEAPE": "オコリザル",
     "PRINPLUP": "ポッタイシ",
     "PSYDUCK": "コダック",
-    "PUMPKABOO_JUMBO": "パンプジン（とくだいサイズ）",
+    "PUMPKABOO_JUMBO": "バケッチャ（とくだいサイズ）",
     "PUMPKABOO_LARGE": "バケッチャ（おおきいサイズ）",
     "PUMPKABOO_MEDIUM": "バケッチャ（ふつうのサイズ）",
     "PUMPKABOO_SMALL": "バケッチャ（ちいさいサイズ）",
@@ -254,7 +256,7 @@
     "WIGGLYTUFF": "プクリン",
     "WOBBUFFET": "ソーナンス",
     "WOOPER": "ウパー",
-    "WOOPER_PALDEAN": "ウパー（パルデアのすがた）",
+    "WOOPER_PALDEAN": "パルデアウパー",
     "WYNAUT": "ソーナノ",
     "XATU": "ネイティオ"
   },
@@ -323,7 +325,8 @@
     "Skill Copy": "ものまね",
     "Versatile": "へんげんじざい",
     "Cooking Advance S": "料理アドバンスS",
-    "Berry Zone": "きのみゾーン"
+    "Berry Zone": "きのみゾーン",
+    "Skillful Help S": "おてつだいカバーS"
   },
   "ingredients": {
     "Apple": "とくせんリンゴ",

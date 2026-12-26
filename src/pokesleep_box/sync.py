@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from .core import (build_team_plans, connect, decide, decide_options, import_individuals, load_archived, load_dashboard,
-                   merge_exact_duplicates,
+                   load_team_plan_members, merge_exact_duplicates,
                    plans_for_box, training_for_box, attach_training_costs, capture_for_box,
                    record_synced_sources, synced_sources)
 from .paths import PrivatePaths
@@ -316,7 +316,8 @@ def run_sync(source: Path, paths: PrivatePaths, settings: Optional[Dict[str, Any
                 except EngineUnavailable as exc:
                     summary["messages"].append(f"捕獲候補の計算を省略しました: {exc}")
             summary["steps"].append("decide")
-            decide(db, **decide_options(settings))
+            decide(db, **decide_options(settings),
+                   team_members=load_team_plan_members(paths.team_plans))
         if done or recheck:
             # Audit and review only this sync's captures (and, with --recheck,
             # the rechecked rows); with nothing new the previous report and

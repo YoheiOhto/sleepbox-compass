@@ -253,7 +253,7 @@ class ArchiveServerTests(unittest.TestCase):
     def test_status_endpoint_announces_api(self):
         status, body = self.request("GET", "/api/status")
         self.assertEqual(status, 200)
-        self.assertEqual(body, {"app": "sleepbox-compass", "archive": True})
+        self.assertEqual(body, {"app": "sleepbox-compass", "archive": True, "upload": True})
 
     def test_archive_and_unarchive_rerender_page(self):
         self.assertEqual(len(self.page_data("TEAMS")), 1)

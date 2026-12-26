@@ -6,6 +6,7 @@ data/*.sqlite
 data/*.sqlite-*
 config/settings.local.json
 config/protected.local.json
+config/notion.local.json
 site/private/*
 audit_report.md
 

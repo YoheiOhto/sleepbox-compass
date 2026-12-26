@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "slug": "candy-and-shards",
+ "title": "アメとゆめのかけらは1週間・1ヶ月でどれくらい溜まる？",
+ "provenance": {
+  "generated_on": "2026-11-27",
+  "generator": "pokesleep_box.columns.candy_and_shards",
+  "game_version": "3.6.0",
+  "engine": null,
+  "sources": [
+   "src/pokesleep_box/training_costs.json（必要EXP・アメ・ゆめのかけらテーブル）"
+  ]
+ },
+ "assumptions": [
+  "1ヶ月は4週間（28日）で計算しています。",
+  "手持ちの拾いアメは1匹あたり1日平均約5個（1回2個×2〜3回前後）の目安です。",
+  "マルノーム（ゆめのかけらゲットS・ランダム）はスキルLv7で1回平均約1,800かけら、1日5回発動（週63,000かけら）をモデルにしています。",
+  "育成コストの目安は通常EXPタイプ（600）・無補正性格でLv10から育てた場合です。"
+ ],
+ "data": {
+  "candy_sources": [
+   {
+    "source": "フレンドリサーチ（50人・親密度高め）",
+    "daily": 60,
+    "weekly": 420,
+    "monthly": 1680,
+    "note": "1人あたり1〜2個。特定の種族ではなくフレンドの選んだポケモンに分散"
+   },
+   {
+    "source": "自分の睡眠リサーチ（通常1回計測）",
+    "daily": 32,
+    "weekly": 224,
+    "monthly": 896,
+    "note": "出現7〜8匹×平均4個前後。日曜など高ランクほど増える"
+   },
+   {
+    "source": "手持ち5匹の拾いアメ（おてつだい）",
+    "daily": 25,
+    "weekly": 175,
+    "monthly": 700,
+    "note": "1匹あたり1日平均約5個（約2個×2〜3回）。狙った種族のアメを直接稼げる"
+   },
+   {
+    "source": "ウィークリーミッション・ばんのうアメ換算",
+    "daily": 5,
+    "weekly": 35,
+    "monthly": 140,
+    "note": "ばんのうアメS（3個分）やスタンプ報酬を週平均に換算"
+   }
+  ],
+  "candy_total": {
+   "weekly": 854,
+   "monthly": 3416
+  },
+  "team_single_pokemon_candy": {
+   "daily": 5,
+   "weekly": 35,
+   "monthly": 140
+  },
+  "swalot_skill_lv7": {
+   "avg_per_trigger": 1800,
+   "triggers_per_day": 5,
+   "daily": 9000,
+   "weekly": 63000,
+   "monthly": 252000
+  },
+  "shard_plans": [
+   {
+    "name": "通常プレイ（マルノームなし）",
+    "weekly": 65000,
+    "monthly": 260000,
+    "detail": "睡眠リサーチ（週約5万）＋ミッション・リサーチランクカンスト変換分"
+   },
+   {
+    "name": "マルノーム1匹編成（スキルLv7・平均5回/日）",
+    "weekly": 128000,
+    "monthly": 512000,
+    "detail": "通常分にマルノームのゆめのかけらゲットS（約9,000/日＝週6.3万）を上乗せ"
+   },
+   {
+    "name": "マルノーム＋かけらボーナス＆お昼寝運用",
+    "weekly": 165000,
+    "monthly": 660000,
+    "detail": "分割睡眠で出現数を増やし、リサーチ時のかけらボーナスも併用した集中稼ぎ"
+   }
+  ],
+  "benchmarks": {
+   "lv10_to_50": {
+    "candies": 993,
+    "dream_shards": 166155,
+    "exp": 28433,
+    "exp_type": 600,
+    "nature_effect": "neutral",
+    "mini_boost": false,
+    "notes": [
+     "現在のレベル内で獲得済みのEXPは0とみなしています（必要量は多めに出ます）。"
+    ]
+   },
+   "lv10_to_60": {
+    "candies": 1853,
+    "dream_shards": 537974,
+    "exp": 49933,
+    "exp_type": 600,
+    "nature_effect": "neutral",
+    "mini_boost": false,
+    "notes": [
+     "現在のレベル内で獲得済みのEXPは0とみなしています（必要量は多めに出ます）。"
+    ]
+   }
+  }
+ }
+}
