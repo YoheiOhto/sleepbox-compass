@@ -66,12 +66,15 @@ figcaption{color:var(--muted);font-size:13px;margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:8px 0 0;font-size:14px}
 .legend li{display:flex;align-items:center;gap:6px}
 .swatch{width:14px;height:14px;border-radius:4px;background:var(--c);display:inline-block}
-.table-wrap{overflow-x:auto;margin:10px 0}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--muted);font-weight:600;font-size:13px;background:var(--surface-2)}
-td.num,th.num{text-align:right}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:12.5px;background:var(--surface-2);white-space:nowrap}
+td{white-space:normal;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
 tr.hi td{background:var(--amber-soft)}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}.card ul{margin:8px 0 12px;padding-left:1.3em}.card li+li{margin-top:6px}
 .list{list-style:none;padding:0;margin:0}
 .list li{padding:14px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
 .list a{font-size:17px}.list p{margin:4px 0 0;color:var(--muted)}

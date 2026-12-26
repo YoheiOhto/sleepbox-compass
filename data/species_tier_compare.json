@@ -43,15 +43,78 @@
       "external_tier": "SS"
     },
     {
-      "species": "VENUSAUR",
-      "species_ja": "フシギバナ",
+      "species": "FLYGON",
+      "species_ja": "フライゴン",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "VIKAVOLT",
+      "species_ja": "クワガノン",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "SALAMENCE",
+      "species_ja": "ボーマンダ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "FARFETCHD",
+      "species_ja": "カモネギ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "SWAMPERT",
+      "species_ja": "ラグラージ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "WEAVILE",
+      "species_ja": "マニューラ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "MEWTWO",
+      "species_ja": "ミュウツー",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "LATIOS",
+      "species_ja": "ラティオス",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "LATIAS",
+      "species_ja": "ラティアス",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "RAICHU",
+      "species_ja": "ライチュウ",
       "our_score": 100.0,
       "our_tier": "SS",
       "external_tier": "S"
     },
     {
-      "species": "RAICHU",
-      "species_ja": "ライチュウ",
+      "species": "GENGAR",
+      "species_ja": "ゲンガー",
       "our_score": 100.0,
       "our_tier": "SS",
       "external_tier": "S"
@@ -71,11 +134,67 @@
       "external_tier": "S"
     },
     {
-      "species": "SUICUNE",
-      "species_ja": "スイクン",
+      "species": "NINETALES_ALOLAN",
+      "species_ja": "キュウコン（アローラのすがた）",
       "our_score": 100.0,
       "our_tier": "SS",
       "external_tier": "S"
+    },
+    {
+      "species": "AGGRON",
+      "species_ja": "ボスゴドラ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "CRESSELIA",
+      "species_ja": "クレセリア",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "BLAZIKEN",
+      "species_ja": "バシャーモ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "TINKATON",
+      "species_ja": "デカヌチャン",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "EMPOLEON",
+      "species_ja": "エンペルト",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "TYRANTRUM",
+      "species_ja": "ガチゴラス",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "GOURGEIST_LARGE",
+      "species_ja": "パンプジン（おおきいサイズ）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "HERACROSS",
+      "species_ja": "ヘラクロス",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
     },
     {
       "species": "BEWEAR",
@@ -83,6 +202,69 @@
       "our_score": 100.0,
       "our_tier": "SS",
       "external_tier": "A"
+    },
+    {
+      "species": "DARKRAI",
+      "species_ja": "ダークライ",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "HONCHKROW",
+      "species_ja": "ドンカラス",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "TOXTRICITY_AMPED",
+      "species_ja": "ストリンダー（ハイなすがた）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "TOXTRICITY_LOW_KEY",
+      "species_ja": "ストリンダー（ローなすがた）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "GOURGEIST_MEDIUM",
+      "species_ja": "パンプジン（ふつうのサイズ）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "GOURGEIST_SMALL",
+      "species_ja": "パンプジン（ちいさいサイズ）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "HAWLUCHA",
+      "species_ja": "ルチャブル",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "AMOONGUSS",
+      "species_ja": "モロバレル",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
+      "species": "PIKACHU_HOLIDAY",
+      "species_ja": "ピカチュウ（ホリデー）",
+      "our_score": 100.0,
+      "our_tier": "SS",
+      "external_tier": "B"
     },
     {
       "species": "GALLADE",
@@ -113,79 +295,142 @@
       "external_tier": "D"
     },
     {
-      "species": "ENTEI",
-      "species_ja": "エンテイ",
+      "species": "VENUSAUR",
+      "species_ja": "フシギバナ",
       "our_score": 99.7,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "GOURGEIST_JUMBO",
+      "species_ja": "パンプジン（とくだいサイズ）",
+      "our_score": 99.4,
       "our_tier": "SS",
       "external_tier": "S"
     },
     {
       "species": "DODRIO",
       "species_ja": "ドードリオ",
-      "our_score": 99.7,
+      "our_score": 99.4,
       "our_tier": "SS",
       "external_tier": "A"
     },
     {
-      "species": "TOGEKISS",
-      "species_ja": "トゲキッス",
-      "our_score": 99.6,
+      "species": "SUICUNE",
+      "species_ja": "スイクン",
+      "our_score": 99.2,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "PLUSLE",
+      "species_ja": "プラスル",
+      "our_score": 99.2,
       "our_tier": "SS",
       "external_tier": "B"
     },
     {
-      "species": "GENGAR",
-      "species_ja": "ゲンガー",
+      "species": "MINUN",
+      "species_ja": "マイナン",
+      "our_score": 99.2,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
+      "species": "ENTEI",
+      "species_ja": "エンテイ",
       "our_score": 99.1,
       "our_tier": "SS",
       "external_tier": "S"
     },
     {
+      "species": "TOGEKISS",
+      "species_ja": "トゲキッス",
+      "our_score": 99.0,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
+      "species": "XATU",
+      "species_ja": "ネイティオ",
+      "our_score": 98.8,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
       "species": "FERALIGATR",
       "species_ja": "オーダイル",
-      "our_score": 98.4,
+      "our_score": 98.5,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "SPIRITOMB",
+      "species_ja": "ミカルゲ",
+      "our_score": 98.1,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
+      "species": "WALREIN",
+      "species_ja": "トドゼルガ",
+      "our_score": 97.7,
       "our_tier": "SS",
       "external_tier": "SS"
     },
     {
       "species": "AMPHAROS",
       "species_ja": "デンリュウ",
-      "our_score": 98.3,
+      "our_score": 97.6,
       "our_tier": "SS",
       "external_tier": "A"
     },
     {
-      "species": "WALREIN",
-      "species_ja": "トドゼルガ",
-      "our_score": 98.0,
+      "species": "CRUSTLE",
+      "species_ja": "イワパレス",
+      "our_score": 97.3,
       "our_tier": "SS",
-      "external_tier": "SS"
-    },
-    {
-      "species": "MAGNEZONE",
-      "species_ja": "ジバコイル",
-      "our_score": 97.7,
-      "our_tier": "SS",
-      "external_tier": "S"
+      "external_tier": "A"
     },
     {
       "species": "COMFEY",
       "species_ja": "キュワワー",
-      "our_score": 97.5,
+      "our_score": 97.3,
       "our_tier": "SS",
       "external_tier": "B"
     },
     {
-      "species": "GLACEON",
-      "species_ja": "グレイシア",
-      "our_score": 96.3,
+      "species": "MAGNEZONE",
+      "species_ja": "ジバコイル",
+      "our_score": 96.9,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "QUAGSIRE",
+      "species_ja": "ヌオー",
+      "our_score": 96.9,
+      "our_tier": "SS",
+      "external_tier": "S"
+    },
+    {
+      "species": "WHIMSICOTT",
+      "species_ja": "エルフーン",
+      "our_score": 96.7,
+      "our_tier": "SS",
+      "external_tier": "SS"
+    },
+    {
+      "species": "CETITAN",
+      "species_ja": "ハルクジラ",
+      "our_score": 96.2,
       "our_tier": "SS",
       "external_tier": "A"
     },
     {
-      "species": "VAPOREON",
-      "species_ja": "シャワーズ",
-      "our_score": 96.2,
+      "species": "PIKACHU_CAPTAIN",
+      "species_ja": "ピカチュウ（キャプテン）",
+      "our_score": 96.1,
       "our_tier": "SS",
       "external_tier": "B"
     },
@@ -197,116 +442,165 @@
       "external_tier": "B"
     },
     {
-      "species": "PERSIAN",
-      "species_ja": "ペルシアン",
-      "our_score": 96.0,
-      "our_tier": "SS",
-      "external_tier": "D"
-    },
-    {
-      "species": "ESPEON",
-      "species_ja": "エーフィ",
-      "our_score": 95.9,
+      "species": "GLACEON",
+      "species_ja": "グレイシア",
+      "our_score": 95.8,
       "our_tier": "SS",
       "external_tier": "A"
     },
     {
-      "species": "ARCANINE",
-      "species_ja": "ウインディ",
-      "our_score": 95.8,
+      "species": "LUXRAY",
+      "species_ja": "レントラー",
+      "our_score": 95.5,
       "our_tier": "SS",
-      "external_tier": "C"
+      "external_tier": "S"
     },
     {
-      "species": "ABOMASNOW",
-      "species_ja": "ユキノオー",
-      "our_score": 95.5,
+      "species": "VAPOREON",
+      "species_ja": "シャワーズ",
+      "our_score": 95.4,
       "our_tier": "SS",
       "external_tier": "B"
     },
     {
+      "species": "ABOMASNOW",
+      "species_ja": "ユキノオー",
+      "our_score": 95.4,
+      "our_tier": "SS",
+      "external_tier": "B"
+    },
+    {
+      "species": "ESPEON",
+      "species_ja": "エーフィ",
+      "our_score": 95.3,
+      "our_tier": "SS",
+      "external_tier": "A"
+    },
+    {
+      "species": "PERSIAN",
+      "species_ja": "ペルシアン",
+      "our_score": 95.2,
+      "our_tier": "SS",
+      "external_tier": "D"
+    },
+    {
       "species": "VICTREEBEL",
       "species_ja": "ウツボット",
-      "our_score": 95.4,
+      "our_score": 95.1,
       "our_tier": "SS",
       "external_tier": "S"
     },
     {
       "species": "KANGASKHAN",
       "species_ja": "ガルーラ",
-      "our_score": 95.3,
+      "our_score": 95.1,
       "our_tier": "SS",
       "external_tier": "A"
     },
     {
+      "species": "ARCANINE",
+      "species_ja": "ウインディ",
+      "our_score": 95.1,
+      "our_tier": "SS",
+      "external_tier": "C"
+    },
+    {
       "species": "ABSOL",
       "species_ja": "アブソル",
-      "our_score": 94.9,
+      "our_score": 94.8,
       "our_tier": "S",
       "external_tier": "C"
     },
     {
+      "species": "MISMAGIUS",
+      "species_ja": "ムウマージ",
+      "our_score": 94.7,
+      "our_tier": "S",
+      "external_tier": "A"
+    },
+    {
       "species": "PINSIR",
       "species_ja": "カイロス",
-      "our_score": 94.8,
+      "our_score": 94.5,
       "our_tier": "S",
       "external_tier": "C"
     },
     {
       "species": "MEOWSCARADA",
       "species_ja": "マスカーニャ",
-      "our_score": 94.5,
+      "our_score": 94.3,
       "our_tier": "S",
       "external_tier": "A"
     },
     {
-      "species": "RAIKOU",
-      "species_ja": "ライコウ",
-      "our_score": 94.2,
-      "our_tier": "S",
-      "external_tier": "S"
-    },
-    {
       "species": "GOLEM",
       "species_ja": "ゴローニャ",
-      "our_score": 94.2,
+      "our_score": 94.0,
       "our_tier": "S",
       "external_tier": "A"
     },
     {
       "species": "SUDOWOODO",
       "species_ja": "ウソッキー",
-      "our_score": 94.1,
+      "our_score": 93.7,
       "our_tier": "S",
       "external_tier": "B"
     },
     {
+      "species": "RAIKOU",
+      "species_ja": "ライコウ",
+      "our_score": 93.4,
+      "our_tier": "S",
+      "external_tier": "S"
+    },
+    {
       "species": "FLAREON",
       "species_ja": "ブースター",
-      "our_score": 94.0,
+      "our_score": 93.2,
+      "our_tier": "S",
+      "external_tier": "A"
+    },
+    {
+      "species": "CLODSIRE",
+      "species_ja": "ドオー",
+      "our_score": 93.1,
+      "our_tier": "S",
+      "external_tier": "S"
+    },
+    {
+      "species": "QUAQUAVAL",
+      "species_ja": "ウェーニバル",
+      "our_score": 92.9,
       "our_tier": "S",
       "external_tier": "A"
     },
     {
       "species": "SKELEDIRGE",
       "species_ja": "ラウドボーン",
-      "our_score": 93.2,
+      "our_score": 92.7,
       "our_tier": "S",
       "external_tier": "B"
     },
     {
-      "species": "QUAQUAVAL",
-      "species_ja": "ウェーニバル",
-      "our_score": 93.0,
+      "species": "PIKACHU_HALLOWEEN",
+      "species_ja": "ピカチュウ（ハロウィン）",
+      "our_score": 92.3,
       "our_tier": "S",
-      "external_tier": "A"
+      "external_tier": "B"
     },
     {
-      "species": "SLAKING",
-      "species_ja": "ケッキング",
-      "our_score": 90.8,
+      "species": "NOIVERN",
+      "species_ja": "オンバーン",
+      "our_score": 92.2,
       "our_tier": "S",
-      "external_tier": "A"
+      "external_tier": "S"
+    },
+    {
+      "species": "BLISSEY",
+      "species_ja": "ハピナス",
+      "our_score": 91.9,
+      "our_tier": "S",
+      "external_tier": "SS"
     },
     {
       "species": "PRIMEAPE",
@@ -318,23 +612,44 @@
     {
       "species": "BUTTERFREE",
       "species_ja": "バタフリー",
-      "our_score": 90.5,
+      "our_score": 90.3,
+      "our_tier": "S",
+      "external_tier": "A"
+    },
+    {
+      "species": "CLEFABLE",
+      "species_ja": "ピクシー",
+      "our_score": 90.3,
+      "our_tier": "S",
+      "external_tier": "B"
+    },
+    {
+      "species": "SLAKING",
+      "species_ja": "ケッキング",
+      "our_score": 90.0,
       "our_tier": "S",
       "external_tier": "A"
     },
     {
       "species": "DELIBIRD",
       "species_ja": "デリバード",
-      "our_score": 90.1,
+      "our_score": 89.8,
       "our_tier": "S",
       "external_tier": "S"
     },
     {
-      "species": "CLEFABLE",
-      "species_ja": "ピクシー",
-      "our_score": 90.1,
+      "species": "SCEPTILE",
+      "species_ja": "ジュカイン",
+      "our_score": 89.2,
       "our_tier": "S",
-      "external_tier": "B"
+      "external_tier": "S"
+    },
+    {
+      "species": "MUSHARNA",
+      "species_ja": "ムシャーナ",
+      "our_score": 88.7,
+      "our_tier": "S",
+      "external_tier": "A"
     },
     {
       "species": "ALTARIA",
@@ -344,135 +659,254 @@
       "external_tier": "B"
     },
     {
+      "species": "RIBOMBEE",
+      "species_ja": "アブリボン",
+      "our_score": 88.6,
+      "our_tier": "S",
+      "external_tier": "A"
+    },
+    {
+      "species": "EEVEE_HOLIDAY",
+      "species_ja": "イーブイ（ホリデー）",
+      "our_score": 88.5,
+      "our_tier": "S",
+      "external_tier": "B"
+    },
+    {
       "species": "MR_MIME",
       "species_ja": "バリヤード",
-      "our_score": 88.5,
+      "our_score": 88.2,
       "our_tier": "S",
       "external_tier": "B"
     },
     {
       "species": "HOUNDOOM",
       "species_ja": "ヘルガー",
-      "our_score": 88.1,
+      "our_score": 88.0,
       "our_tier": "S",
       "external_tier": "B"
+    },
+    {
+      "species": "BRAVIARY",
+      "species_ja": "ウォーグル",
+      "our_score": 87.6,
+      "our_tier": "S",
+      "external_tier": "A"
+    },
+    {
+      "species": "DRAMPA",
+      "species_ja": "ジジーロン",
+      "our_score": 87.3,
+      "our_tier": "S",
+      "external_tier": "A"
     },
     {
       "species": "GOLDUCK",
       "species_ja": "ゴルダック",
-      "our_score": 87.4,
+      "our_score": 86.8,
       "our_tier": "S",
       "external_tier": "C"
     },
     {
-      "species": "JOLTEON",
-      "species_ja": "サンダース",
-      "our_score": 86.6,
+      "species": "RATICATE",
+      "species_ja": "ラッタ",
+      "our_score": 86.0,
       "our_tier": "S",
       "external_tier": "B"
     },
     {
-      "species": "RATICATE",
-      "species_ja": "ラッタ",
-      "our_score": 86.1,
+      "species": "JOLTEON",
+      "species_ja": "サンダース",
+      "our_score": 85.9,
+      "our_tier": "S",
+      "external_tier": "B"
+    },
+    {
+      "species": "SHUCKLE",
+      "species_ja": "ツボツボ",
+      "our_score": 85.4,
       "our_tier": "S",
       "external_tier": "B"
     },
     {
       "species": "TOXICROAK",
       "species_ja": "ドクロッグ",
-      "our_score": 84.9,
+      "our_score": 84.6,
       "our_tier": "A",
       "external_tier": "C"
     },
     {
       "species": "GARDEVOIR",
       "species_ja": "サーナイト",
-      "our_score": 84.7,
+      "our_score": 84.2,
       "our_tier": "A",
       "external_tier": "SS"
     },
     {
+      "species": "MEW",
+      "species_ja": "ミュウ",
+      "our_score": 84.2,
+      "our_tier": "A",
+      "external_tier": "S"
+    },
+    {
+      "species": "MIMIKYU",
+      "species_ja": "ミミッキュ",
+      "our_score": 84.0,
+      "our_tier": "A",
+      "external_tier": "S"
+    },
+    {
       "species": "SLOWKING",
       "species_ja": "ヤドキング",
-      "our_score": 84.6,
+      "our_score": 84.0,
       "our_tier": "A",
       "external_tier": "C"
+    },
+    {
+      "species": "DRIFBLIM",
+      "species_ja": "フワライド",
+      "our_score": 83.4,
+      "our_tier": "A",
+      "external_tier": "A"
     },
     {
       "species": "ARBOK",
       "species_ja": "アーボック",
-      "our_score": 82.9,
+      "our_score": 82.7,
       "our_tier": "A",
       "external_tier": "C"
     },
     {
+      "species": "INFERNAPE",
+      "species_ja": "ゴウカザル",
+      "our_score": 82.6,
+      "our_tier": "A",
+      "external_tier": "S"
+    },
+    {
       "species": "DUGTRIO",
       "species_ja": "ダグトリオ",
-      "our_score": 82.3,
+      "our_score": 82.2,
+      "our_tier": "A",
+      "external_tier": "A"
+    },
+    {
+      "species": "MAWILE",
+      "species_ja": "クチート",
+      "our_score": 80.4,
       "our_tier": "A",
       "external_tier": "A"
     },
     {
       "species": "MAROWAK",
       "species_ja": "ガラガラ",
-      "our_score": 80.5,
+      "our_score": 80.3,
       "our_tier": "A",
       "external_tier": "B"
     },
     {
+      "species": "TORTERRA",
+      "species_ja": "ドダイトス",
+      "our_score": 79.8,
+      "our_tier": "A",
+      "external_tier": "S"
+    },
+    {
+      "species": "TOGEDEMARU",
+      "species_ja": "トゲデマル",
+      "our_score": 78.9,
+      "our_tier": "A",
+      "external_tier": "B"
+    },
+    {
+      "species": "PAWMOT",
+      "species_ja": "パーモット",
+      "our_score": 78.1,
+      "our_tier": "A",
+      "external_tier": "SS"
+    },
+    {
       "species": "WOBBUFFET",
       "species_ja": "ソーナンス",
-      "our_score": 77.4,
+      "our_score": 76.9,
       "our_tier": "A",
       "external_tier": "D"
     },
     {
+      "species": "CRAMORANT",
+      "species_ja": "ウッウ",
+      "our_score": 76.7,
+      "our_tier": "A",
+      "external_tier": "A"
+    },
+    {
       "species": "UMBREON",
       "species_ja": "ブラッキー",
-      "our_score": 76.4,
+      "our_score": 76.0,
       "our_tier": "A",
       "external_tier": "C"
     },
     {
       "species": "LEAFEON",
       "species_ja": "リーフィア",
-      "our_score": 76.1,
+      "our_score": 75.5,
       "our_tier": "A",
       "external_tier": "B"
     },
     {
+      "species": "SANDSLASH",
+      "species_ja": "サンドパン",
+      "our_score": 74.4,
+      "our_tier": "A",
+      "external_tier": "A"
+    },
+    {
       "species": "SYLVEON",
       "species_ja": "ニンフィア",
-      "our_score": 74.5,
+      "our_score": 74.0,
       "our_tier": "A",
       "external_tier": "A"
     },
     {
       "species": "DITTO",
       "species_ja": "メタモン",
-      "our_score": 72.4,
+      "our_score": 72.1,
+      "our_tier": "A",
+      "external_tier": "B"
+    },
+    {
+      "species": "EEVEE_HALLOWEEN",
+      "species_ja": "イーブイ（ハロウィン）",
+      "our_score": 70.0,
       "our_tier": "A",
       "external_tier": "B"
     },
     {
       "species": "WIGGLYTUFF",
       "species_ja": "プクリン",
-      "our_score": 70.3,
-      "our_tier": "A",
+      "our_score": 69.8,
+      "our_tier": "B",
       "external_tier": "S"
     },
     {
       "species": "SLOWBRO",
       "species_ja": "ヤドラン",
-      "our_score": 69.5,
+      "our_score": 69.3,
       "our_tier": "B",
       "external_tier": "C"
     },
     {
       "species": "DEDENNE",
       "species_ja": "デデンネ",
-      "our_score": 68.4,
+      "our_score": 67.9,
+      "our_tier": "B",
+      "external_tier": "B"
+    },
+    {
+      "species": "SPHEAL_HOLIDAY",
+      "species_ja": "タマザラシ（ホリデー）",
+      "our_score": 59.7,
       "our_tier": "B",
       "external_tier": "B"
     }

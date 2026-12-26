@@ -133,6 +133,10 @@ class CommittedColumnTests(unittest.TestCase):
                 self.assertGreaterEqual(len(svgs(page)), 1)
                 self.assertIn(docs[slug]["provenance"]["generated_on"], page)
 
+    def test_species_rankings_require_engine(self):
+        ranking = next(c for c in discover() if c.slug == "true-strongest")
+        self.assertTrue(ranking.uses_engine)
+
     def test_committed_data_matches_cost_tables(self):
         # Columns that need no engine are regenerated here and must equal the
         # committed JSON, so a cost-table change cannot leave stale pages.

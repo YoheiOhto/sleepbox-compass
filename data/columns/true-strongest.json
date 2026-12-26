@@ -1,0 +1,647 @@
+{
+ "schema": 1,
+ "slug": "true-strongest",
+ "title": "真の最強ポケモン（食材・料理・きのみ別）",
+ "provenance": {
+  "generated_on": "2026-12-21",
+  "generator": "pokesleep_box.columns.true_strongest",
+  "game_version": "3.6.0",
+  "engine": null,
+  "sources": [
+   "src/pokesleep_box/core.py（食材基礎エナジーテーブル）",
+   "Neroli's Lab 計算エンジン（全130最終進化の種族スコア）"
+  ]
+ },
+ "assumptions": [
+  "ポケモンごとの強さ（スコア）は、Neroli's Lab エンジンで全最終進化の理想個体を同条件比較した値です。",
+  "食材の強さは1個あたりの基礎エナジー順です（実際の料理ではさらにレシピボーナスとレシピLv倍率が掛かります）。",
+  "きのみ別の優劣は、同じきのみを持つ『きのみ得意』の最終進化同士を比べた順位です。"
+ ],
+ "data": {
+  "ingredients": [
+   {
+    "key": "Slowpoke Tail",
+    "name": "Slowpoke Tail",
+    "base_energy": 342
+   },
+   {
+    "key": "Tail",
+    "name": "おいしいシッポ",
+    "base_energy": 342
+   },
+   {
+    "key": "Pumpkin",
+    "name": "ずっしりカボチャ",
+    "base_energy": 250
+   },
+   {
+    "key": "Leek",
+    "name": "ふといながねぎ",
+    "base_energy": 185
+   },
+   {
+    "key": "Mushroom",
+    "name": "あじわいキノコ",
+    "base_energy": 167
+   },
+   {
+    "key": "Avocado",
+    "name": "つやつやアボカド",
+    "base_energy": 162
+   },
+   {
+    "key": "Coffee",
+    "name": "めざましコーヒー",
+    "base_energy": 153
+   },
+   {
+    "key": "Cacao",
+    "name": "リラックスカカオ",
+    "base_energy": 151
+   },
+   {
+    "key": "Corn",
+    "name": "ワカクサコーン",
+    "base_energy": 140
+   },
+   {
+    "key": "Herb",
+    "name": "げきからハーブ",
+    "base_energy": 130
+   },
+   {
+    "key": "Potato",
+    "name": "ほっこりポテト",
+    "base_energy": 124
+   },
+   {
+    "key": "Oil",
+    "name": "ピュアなオイル",
+    "base_energy": 121
+   },
+   {
+    "key": "Egg",
+    "name": "とくせんエッグ",
+    "base_energy": 115
+   },
+   {
+    "key": "Tomato",
+    "name": "あんみんトマト",
+    "base_energy": 110
+   },
+   {
+    "key": "Ginger",
+    "name": "あったかジンジャー",
+    "base_energy": 109
+   },
+   {
+    "key": "Sausage",
+    "name": "マメミート",
+    "base_energy": 103
+   },
+   {
+    "key": "Honey",
+    "name": "あまいミツ",
+    "base_energy": 101
+   },
+   {
+    "key": "Soybean",
+    "name": "ワカクサ大豆",
+    "base_energy": 100
+   },
+   {
+    "key": "Milk",
+    "name": "モーモーミルク",
+    "base_energy": 98
+   },
+   {
+    "key": "Apple",
+    "name": "とくせんリンゴ",
+    "base_energy": 90
+   }
+  ],
+  "top_dishes": [
+   [
+    "カレー・シチュー",
+    "しんりょくアボカドグラタン / めざめるパワーシチュー",
+    "アボカド・コーヒー・きのこ・ポテト等",
+    "最上位帯（大型鍋・日曜や鍋拡張で本領発揮）"
+   ],
+   [
+    "サラダ",
+    "じならしワカモレチップス / まけんきコーヒーサラダ",
+    "アボカド・コーヒー・オイル・ミート等",
+    "最上位帯（食材単価が高くレシピLv60の伸びが強烈）"
+   ],
+   [
+    "デザート・ドリンク",
+    "ドオーのエクレア / スパークスパイスコーラ",
+    "カカオ・コーヒー・ネギ・ショウガ・ミルク等",
+    "最上位帯（カカオ・コーヒー・ネギの3大エースが軸）"
+   ]
+  ],
+  "ingredient_specialists": [
+   {
+    "species": "AGGRON",
+    "name": "ボスゴドラ",
+    "score": 100.0,
+    "berry": "ベリブ",
+    "skill": "げんきチャージS",
+    "ingredients": [
+     "マメミート",
+     "めざましコーヒー",
+     "ワカクサ大豆"
+    ],
+    "lv1_ingredient": "マメミート"
+   },
+   {
+    "species": "AMOONGUSS",
+    "name": "モロバレル",
+    "score": 100.0,
+    "berry": "カゴ",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "あじわいキノコ",
+     "とくせんエッグ",
+     "あんみんトマト"
+    ],
+    "lv1_ingredient": "あじわいキノコ"
+   },
+   {
+    "species": "BEWEAR",
+    "name": "キテルグマ",
+    "score": 100.0,
+    "berry": "クラボ",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "ワカクサコーン",
+     "マメミート",
+     "とくせんエッグ"
+    ],
+    "lv1_ingredient": "ワカクサコーン"
+   },
+   {
+    "species": "BLASTOISE",
+    "name": "カメックス",
+    "score": 100.0,
+    "berry": "オレン",
+    "skill": "食材ゲットS",
+    "ingredients": [
+     "モーモーミルク",
+     "リラックスカカオ",
+     "マメミート"
+    ],
+    "lv1_ingredient": "モーモーミルク"
+   },
+   {
+    "species": "CHARIZARD",
+    "name": "リザードン",
+    "score": 100.0,
+    "berry": "ヒメリ",
+    "skill": "食材ゲットS",
+    "ingredients": [
+     "マメミート",
+     "あったかジンジャー",
+     "げきからハーブ"
+    ],
+    "lv1_ingredient": "マメミート"
+   },
+   {
+    "species": "DRAGONITE",
+    "name": "カイリュー",
+    "score": 100.0,
+    "berry": "ヤチェ",
+    "skill": "げんきチャージS",
+    "ingredients": [
+     "げきからハーブ",
+     "ワカクサコーン",
+     "ピュアなオイル"
+    ],
+    "lv1_ingredient": "げきからハーブ"
+   },
+   {
+    "species": "FARFETCHD",
+    "name": "カモネギ",
+    "score": 100.0,
+    "berry": "シーヤ",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "ふといながねぎ",
+     "マメミート",
+     "あったかジンジャー"
+    ],
+    "lv1_ingredient": "ふといながねぎ"
+   },
+   {
+    "species": "FLYGON",
+    "name": "フライゴン",
+    "score": 100.0,
+    "berry": "フィラ",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "つやつやアボカド",
+     "げきからハーブ",
+     "ワカクサ大豆"
+    ],
+    "lv1_ingredient": "つやつやアボカド"
+   },
+   {
+    "species": "GENGAR",
+    "name": "ゲンガー",
+    "score": 100.0,
+    "berry": "ブリー",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "げきからハーブ",
+     "あじわいキノコ",
+     "ピュアなオイル"
+    ],
+    "lv1_ingredient": "げきからハーブ"
+   },
+   {
+    "species": "GOURGEIST_LARGE",
+    "name": "パンプジン（おおきいサイズ）",
+    "score": 100.0,
+    "berry": "ブリー",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "ずっしりカボチャ",
+     "ワカクサ大豆",
+     "ほっこりポテト"
+    ],
+    "lv1_ingredient": "ずっしりカボチャ"
+   },
+   {
+    "species": "GOURGEIST_MEDIUM",
+    "name": "パンプジン（ふつうのサイズ）",
+    "score": 100.0,
+    "berry": "ブリー",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "ずっしりカボチャ",
+     "ワカクサ大豆",
+     "ほっこりポテト"
+    ],
+    "lv1_ingredient": "ずっしりカボチャ"
+   },
+   {
+    "species": "GOURGEIST_SMALL",
+    "name": "パンプジン（ちいさいサイズ）",
+    "score": 100.0,
+    "berry": "ブリー",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "ずっしりカボチャ",
+     "ワカクサ大豆",
+     "ほっこりポテト"
+    ],
+    "lv1_ingredient": "ずっしりカボチャ"
+   },
+   {
+    "species": "TYRANITAR",
+    "name": "バンギラス",
+    "score": 100.0,
+    "berry": "ウイ",
+    "skill": "げんきチャージS",
+    "ingredients": [
+     "あったかジンジャー",
+     "ワカクサ大豆",
+     "マメミート"
+    ],
+    "lv1_ingredient": "あったかジンジャー"
+   },
+   {
+    "species": "VENUSAUR",
+    "name": "フシギバナ",
+    "score": 100.0,
+    "berry": "ドリ",
+    "skill": "食材ゲットS",
+    "ingredients": [
+     "あまいミツ",
+     "あんみんトマト",
+     "ほっこりポテト"
+    ],
+    "lv1_ingredient": "あまいミツ"
+   },
+   {
+    "species": "VIKAVOLT",
+    "name": "クワガノン",
+    "score": 100.0,
+    "berry": "ラム",
+    "skill": "エナジーチャージS",
+    "ingredients": [
+     "めざましコーヒー",
+     "あじわいキノコ",
+     "あまいミツ"
+    ],
+    "lv1_ingredient": "めざましコーヒー"
+   }
+  ],
+  "ingredient_leaders": [
+   {
+    "ingredient": "Slowpoke Tail",
+    "base_energy": 342,
+    "top1": "—",
+    "top1_score": null,
+    "top2": "—"
+   },
+   {
+    "ingredient": "おいしいシッポ",
+    "base_energy": 342,
+    "top1": "メタモン（Lv30/60）",
+    "top1_score": 72.3,
+    "top2": "—"
+   },
+   {
+    "ingredient": "ずっしりカボチャ",
+    "base_energy": 250,
+    "top1": "パンプジン（おおきいサイズ）（Lv1）",
+    "top1_score": 100.0,
+    "top2": "パンプジン（ふつうのサイズ）（Lv1）"
+   },
+   {
+    "ingredient": "ふといながねぎ",
+    "base_energy": 185,
+    "top1": "カモネギ（Lv1）",
+    "top1_score": 100.0,
+    "top2": "ミカルゲ（Lv30/60）"
+   },
+   {
+    "ingredient": "あじわいキノコ",
+    "base_energy": 167,
+    "top1": "モロバレル（Lv1）",
+    "top1_score": 100.0,
+    "top2": "ミカルゲ（Lv1）"
+   },
+   {
+    "ingredient": "つやつやアボカド",
+    "base_energy": 162,
+    "top1": "フライゴン（Lv1）",
+    "top1_score": 100.0,
+    "top2": "エルフーン（Lv30/60）"
+   },
+   {
+    "ingredient": "めざましコーヒー",
+    "base_energy": 153,
+    "top1": "クワガノン（Lv1）",
+    "top1_score": 100.0,
+    "top2": "ボスゴドラ（Lv30/60）"
+   },
+   {
+    "ingredient": "リラックスカカオ",
+    "base_energy": 151,
+    "top1": "アブソル（Lv1）",
+    "top1_score": 94.8,
+    "top2": "ドオー（Lv1）"
+   },
+   {
+    "ingredient": "ワカクサコーン",
+    "base_energy": 140,
+    "top1": "キテルグマ（Lv1）",
+    "top1_score": 100.0,
+    "top2": "キュワワー（Lv1）"
+   },
+   {
+    "ingredient": "げきからハーブ",
+    "base_energy": 130,
+    "top1": "カイリュー（Lv1）",
+    "top1_score": 100.0,
+    "top2": "ゲンガー（Lv1）"
+   },
+   {
+    "ingredient": "ほっこりポテト",
+    "base_energy": 124,
+    "top1": "ハルクジラ（Lv1）",
+    "top1_score": 96.4,
+    "top2": "マスカーニャ（Lv1）"
+   },
+   {
+    "ingredient": "ピュアなオイル",
+    "base_energy": 121,
+    "top1": "ドクロッグ（Lv1）",
+    "top1_score": 84.7,
+    "top2": "クチート（Lv1）"
+   },
+   {
+    "ingredient": "とくせんエッグ",
+    "base_energy": 115,
+    "top1": "ハピナス（Lv1）",
+    "top1_score": 92.2,
+    "top2": "デリバード（Lv1）"
+   },
+   {
+    "ingredient": "あんみんトマト",
+    "base_energy": 110,
+    "top1": "ユキノオー（Lv1）",
+    "top1_score": 95.7,
+    "top2": "レントラー（Lv1）"
+   },
+   {
+    "ingredient": "あったかジンジャー",
+    "base_energy": 109,
+    "top1": "バンギラス（Lv1）",
+    "top1_score": 100.0,
+    "top2": "ガルーラ（Lv1）"
+   },
+   {
+    "ingredient": "マメミート",
+    "base_energy": 103,
+    "top1": "ボスゴドラ（Lv1）",
+    "top1_score": 100.0,
+    "top2": "リザードン（Lv1）"
+   },
+   {
+    "ingredient": "あまいミツ",
+    "base_energy": 101,
+    "top1": "フシギバナ（Lv1）",
+    "top1_score": 100.0,
+    "top2": "カイロス（Lv1）"
+   },
+   {
+    "ingredient": "ワカクサ大豆",
+    "base_energy": 100,
+    "top1": "ゴローニャ（Lv1）",
+    "top1_score": 94.3,
+    "top2": "ウェーニバル（Lv1）"
+   },
+   {
+    "ingredient": "モーモーミルク",
+    "base_energy": 98,
+    "top1": "カメックス（Lv1）",
+    "top1_score": 100.0,
+    "top2": "マスカーニャ（Lv30/60）"
+   },
+   {
+    "ingredient": "とくせんリンゴ",
+    "base_energy": 90,
+    "top1": "ラウドボーン（Lv1）",
+    "top1_score": 93.0,
+    "top2": "アブソル（Lv30/60）"
+   }
+  ],
+  "berry_leaders": [
+   {
+    "type": "あく",
+    "berry": "ウイ",
+    "top1": "マニューラ",
+    "top1_score": 100.0,
+    "top1_skill": "料理チャンスS",
+    "top2": "ヘルガー",
+    "top2_score": 88.1
+   },
+   {
+    "type": "でんき",
+    "berry": "ウブ",
+    "top1": "ライチュウ",
+    "top1_score": 100.0,
+    "top1_skill": "エナジーチャージS",
+    "top2": "ピカチュウ（キャプテン）",
+    "top2_score": 96.2
+   },
+   {
+    "type": "いわ",
+    "berry": "オボン",
+    "top1": "ガチゴラス",
+    "top1_score": 100.0,
+    "top1_skill": "料理パワーアップS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "かくとう",
+    "berry": "クラボ",
+    "top1": "バシャーモ",
+    "top1_score": 100.0,
+    "top1_skill": "げんきチャージS",
+    "top2": "オコリザル",
+    "top2_score": 90.9
+   },
+   {
+    "type": "こおり",
+    "berry": "チーゴ",
+    "top1": "キュウコン（アローラのすがた）",
+    "top1_score": 100.0,
+    "top1_skill": "おてつだいサポートS",
+    "top2": "トドゼルガ",
+    "top2_score": 97.8
+   },
+   {
+    "type": "くさ",
+    "berry": "ドリ",
+    "top1": "メガニウム",
+    "top1_score": 100.0,
+    "top1_skill": "エナジーチャージS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "ほのお",
+    "berry": "ヒメリ",
+    "top1": "キュウコン",
+    "top1_score": 100.0,
+    "top1_skill": "げんきエールS",
+    "top2": "バクフーン",
+    "top2_score": 100.0
+   },
+   {
+    "type": "じめん",
+    "berry": "フィラ",
+    "top1": "ラグラージ",
+    "top1_score": 100.0,
+    "top1_skill": "料理チャンスS",
+    "top2": "ガラガラ",
+    "top2_score": 80.4
+   },
+   {
+    "type": "はがね",
+    "berry": "ベリブ",
+    "top1": "エンペルト",
+    "top1_score": 100.0,
+    "top1_skill": "おてつだいサポートS",
+    "top2": "ハガネール",
+    "top2_score": 100.0
+   },
+   {
+    "type": "フェアリー",
+    "berry": "モモン",
+    "top1": "デカヌチャン",
+    "top1_score": 100.0,
+    "top1_skill": "エナジーチャージM",
+    "top2": "ピクシー",
+    "top2_score": 90.3
+   },
+   {
+    "type": "ドラゴン",
+    "berry": "ヤチェ",
+    "top1": "ボーマンダ",
+    "top1_score": 100.0,
+    "top1_skill": "料理パワーアップS",
+    "top2": "チルタリス",
+    "top2_score": 88.7
+   },
+   {
+    "type": "ひこう",
+    "berry": "シーヤ",
+    "top1": "ドードリオ",
+    "top1_score": 99.4,
+    "top1_skill": "げんきチャージS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "エスパー",
+    "berry": "マゴ",
+    "top1": "ネイティオ",
+    "top1_score": 98.8,
+    "top1_skill": "食材ゲットS",
+    "top2": "ムシャーナ",
+    "top2_score": 88.7
+   },
+   {
+    "type": "みず",
+    "berry": "オレン",
+    "top1": "オーダイル",
+    "top1_score": 98.5,
+    "top1_skill": "エナジーチャージS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "ゴースト",
+    "berry": "ブリー",
+    "top1": "ジュペッタ",
+    "top1_score": 96.0,
+    "top1_skill": "エナジーチャージS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "むし",
+    "berry": "ラム",
+    "top1": "バタフリー",
+    "top1_score": 90.3,
+    "top1_skill": "食材ゲットS",
+    "top2": "—",
+    "top2_score": null
+   },
+   {
+    "type": "ノーマル",
+    "berry": "キー",
+    "top1": "ケッキング",
+    "top1_score": 90.0,
+    "top1_skill": "食材ゲットS",
+    "top2": "イーブイ（ホリデー）",
+    "top2_score": 88.6
+   },
+   {
+    "type": "どく",
+    "berry": "カゴ",
+    "top1": "アーボック",
+    "top1_score": 82.8,
+    "top1_skill": "げんきチャージS",
+    "top2": "—",
+    "top2_score": null
+   }
+  ]
+ }
+}

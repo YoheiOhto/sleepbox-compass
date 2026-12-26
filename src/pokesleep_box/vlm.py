@@ -23,7 +23,7 @@ from .localization import SUBSKILL_UNLOCKS, base_main_skill, names
 DEFAULT_MODEL = "mlx-community/Qwen3.5-4B-4bit"
 DEFAULT_CACHE = Path("data/private/vlm_cache")
 # Bump when the prompt or parser changes so stale cached reads are not reused.
-PROMPT_VERSION = "3"
+PROMPT_VERSION = "4"
 # Default unlock levels for subskill slots whose badge is not visible (already
 # unlocked slots show no badge). Matches ocr.parse_frame.
 SLOT_UNLOCKS = SUBSKILL_UNLOCKS
@@ -46,7 +46,8 @@ PROMPT = """これはスマホゲーム「ポケモンスリープ」の画面�
   "main_skill": 黄色い枠のメインスキル名,
   "skill_level": メインスキル名の右の「Lv.」の数字,
   "subskills": サブスキル5枠を左上→右上→左中→右中→左下の順に [{"name": 名前, "unlock": 枠の上の鍵バッジ「Lv.」の数字（バッジが無ければ null）}]。見えない枠は null,
-  "nature": 「せいかく」の枠の中の文字
+  "nature": 「せいかく」の枠の中の文字,
+  "shiny": 色違い（通常色と明らかに配色が異なる、またはキラキラ演出がある）なら true、通常色なら false、判別不能なら null
 }
 """
 
@@ -109,6 +110,7 @@ def parse_response(text: str) -> Dict[str, Any]:
         "skill_level": _int(raw.get("skill_level")),
         "subskills": subskills,
         "ingredient_amounts": amounts,
+        "shiny": raw.get("shiny") if isinstance(raw.get("shiny"), bool) else None,
     }
 
 

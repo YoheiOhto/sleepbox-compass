@@ -12,7 +12,7 @@ Install and build the pinned version locally with:
 ```
 
 The script checks out the commit pinned in `engine/install.sh` (Neroli's Lab
-2.74.1, 2026-11-16), builds `common`, and emits the `backend` JavaScript. It
+2.74.6+ / `feat/3geek14/hisuian-growlithe`, 2026-12-09), builds `common`, and emits the `backend` JavaScript. It
 uses `.cache/node` when present and skips upstream's Bun-only type check, which
 produces no files the engine needs. The bridge's `metadata` mode reports each
 species' berry, specialty, base main skill (variants such as

@@ -1,0 +1,28 @@
+{
+  "data_source_id": "00000000-0000-0000-0000-000000000000",
+  "properties": {
+    "name": "名前",
+    "uid": "個体ID",
+    "species": "種族",
+    "status": "状態",
+    "verdict": "判定",
+    "reason": "判定理由",
+    "role": "得意な役割",
+    "seed_candidate": "タネ候補",
+    "shiny": "色違い",
+    "training_rank": "育成優先度",
+    "training_note": "育成メモ",
+    "level": "Lv",
+    "sp": "SP",
+    "score": "総合点",
+    "energy_score": "エナジー点",
+    "nature": "性格",
+    "main_skill": "メインスキル",
+    "skill_level": "スキルLv",
+    "subskills": "サブスキル",
+    "ingredients": "食材",
+    "berry": "きのみ",
+    "box_index": "BOX番号",
+    "updated_at": "更新日"
+  }
+}

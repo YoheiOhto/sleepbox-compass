@@ -8,8 +8,8 @@ from pathlib import Path
 
 from .core import (archive_individuals, build_team_plans, compare_species_tiers, connect, decide,
                    decide_options,
-                   import_individuals, load_archived, load_dashboard, resolve_uids,
-                   unarchive_individuals)
+                   import_individuals, load_archived, load_dashboard, load_team_plan_members,
+                   resolve_uids, unarchive_individuals)
 from .analytics import analyze
 from .engine import (EngineUnavailable, evaluate, evaluate_capture, evaluate_main_seed_upgrades,
                      evaluate_training,
@@ -50,6 +50,7 @@ def main() -> None:
     dec.add_argument("--keep-top-n", type=int, help="同種でこの数以上に点数とエナジーの両方で上回られたら送る候補（既定: 設定または1）")
     dec.add_argument("--send-below", type=float, help="点数とエナジー点数が両方この点数未満なら送る候補（0で無効、既定: 設定または50）")
     dec.add_argument("--compare", choices=("best", "all"), help="best: 得意な役割で比べる / all: 全ロールで比べる")
+    dec.add_argument("--teams", type=Path, default=P.team_plans)
     dec.add_argument("--settings", type=Path, default=P.settings)
     render = commands.add_parser("render")
     render.add_argument("--out", type=Path, default=Path("site"))
@@ -154,6 +155,12 @@ def main() -> None:
     sync.add_argument("--interval", type=float, default=.8, help="動画OCRのフレーム間隔（秒）")
     sync.add_argument("--settings", type=Path, default=P.settings,
                       help="ローカル設定。\"paths\"で出力先を変更できます")
+    notion_cmd = commands.add_parser("notion-sync", help="ボックス個体を Notion データベースへ同期する")
+    notion_cmd.add_argument("--config", type=Path, default=Path("config/notion.local.json"),
+                            help="Notion 設定ファイル（既定: config/notion.local.json）")
+    notion_cmd.add_argument("--check", action="store_true", help="接続と列構成だけを確認する")
+    notion_cmd.add_argument("--dry-run", action="store_true", help="Notion へ書き込まず件数だけ確認する")
+    notion_cmd.add_argument("--active-only", action="store_true", help="送った個体を含めず手持ちのみ同期する")
     args = parser.parse_args()
     # Columns use public data only and never open the private database.
     if args.command == "columns-data":
@@ -168,6 +175,22 @@ def main() -> None:
         from .columns import DEFAULT_DATA_DIR, render_columns
         written = render_columns(args.out, args.data or DEFAULT_DATA_DIR)
         print(json.dumps([str(p) for p in written], ensure_ascii=False))
+        return
+    if args.command == "notion-sync":
+        from .notion import NotionError, check_notion, sync_to_notion
+        try:
+            if args.check:
+                result = check_notion(args.config)
+            else:
+                result = sync_to_notion(
+                    args.db or P.db,
+                    config_path=args.config,
+                    include_archived=not args.active_only,
+                    dry_run=args.dry_run,
+                )
+        except NotionError as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if args.command == "sync":
         settings = load_settings(args.settings)
@@ -205,7 +228,9 @@ def main() -> None:
                            ("compare", args.compare)):
             if value is not None:
                 options[key] = value
-        print(json.dumps(decide(db, **options), ensure_ascii=False))
+        print(json.dumps(decide(db, **options,
+                                team_members=load_team_plan_members(args.teams)),
+                         ensure_ascii=False))
     elif args.command == "render":
         print(render_private(db, args.out, load_settings(args.settings), args.benchmarks,
                              args.teams, args.seed_plans, args.main_seed_plans,
@@ -338,7 +363,7 @@ def main() -> None:
         except ValueError as exc:
             parser.error(str(exc))
         changed = (unarchive_individuals if args.undo else archive_individuals)(db, uids)
-        decide(db)
+        decide(db, team_members=load_team_plan_members(P.team_plans))
         print(f"{changed}匹を{'ボックスに戻しました' if args.undo else 'ボックスから外しました（博士に送った）'}。"
               "ページへの反映は render（または serve の画面）で行います。")
     elif args.command == "archived":

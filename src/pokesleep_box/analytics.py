@@ -61,6 +61,101 @@ def _item_metric(item: Mapping[str, Any], island: str, mode: str) -> Optional[Di
     return _metric(energy)
 
 
+def capture_ingredient_priorities(items: Sequence[Mapping[str, Any]],
+                                  encounters: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """High-value ingredients where the box lacks a strong (>=75) Lv1 specialist."""
+    from .core import EXTERNAL_TIER_JA, INGREDIENT_BASE_ENERGY
+    from .ocr import species_metadata
+
+    meta = species_metadata()
+    # Map each species -> all keys in its evolution line (walking evolves_from).
+    line_of: Dict[str, set] = {}
+    for sp in meta:
+        chain = {sp}
+        cur = sp
+        while cur and meta.get(cur, {}).get("evolves_from"):
+            prev = str(meta[cur]["evolves_from"]).upper()
+            if prev in chain:
+                break
+            chain.add(prev)
+            cur = prev
+        for k in chain:
+            line_of.setdefault(k, set()).update(chain)
+
+    # Map English species key -> {field: [sleep_types]} from encounters.
+    enc_map: Dict[str, Dict[str, List[str]]] = {}
+    for field, groups in (encounters.get("fields") or {}).items():
+        for sleep_type, listed in groups.items():
+            for name in listed:
+                key = str(name).upper().replace(" ", "_").replace("-", "_")
+                for member in line_of.get(key, {key}):
+                    slots = enc_map.setdefault(member, {}).setdefault(field, [])
+                    if sleep_type not in slots:
+                        slots.append(sleep_type)
+
+    owned_best: Dict[str, float] = {}
+    for item in items:
+        sp = str(item.get("species") or "").upper()
+        fin = str(item.get("final_evolution") or sp).upper()
+        m = meta.get(fin) or meta.get(sp) or {}
+        if m.get("specialty") != "ingredient":
+            continue
+        slots = m.get("ingredients") or []
+        lv1 = slots[0]["choices"][0][0] if slots and slots[0].get("choices") else None
+        if not lv1:
+            continue
+        score = float(item.get("absolute_score") or 0)
+        if score > owned_best.get(lv1, -1.0):
+            owned_best[lv1] = score
+
+    tier_rank = {"SS": 0, "S": 1, "A": 2, "B": 3, "C": 4, "D": 5}
+    candidates: Dict[str, List[Dict[str, Any]]] = {}
+    for sp, m in meta.items():
+        if m.get("specialty") != "ingredient":
+            continue
+        slots = m.get("ingredients") or []
+        lv1 = slots[0]["choices"][0][0] if slots and slots[0].get("choices") else None
+        if not lv1:
+            continue
+        ja = to_japanese("species", sp)
+        tier = EXTERNAL_TIER_JA.get(ja)
+        if not tier:
+            continue
+        candidates.setdefault(lv1, []).append({
+            "species_key": sp,
+            "evolves_to": ja,
+            "tier": tier,
+            "tier_rank": tier_rank.get(tier, 9),
+            "main_skill": to_japanese("mainskills", m.get("main_skill") or ""),
+        })
+
+    priorities: List[Dict[str, Any]] = []
+    seen_ja = set()
+    for ing_key, base_energy in sorted(INGREDIENT_BASE_ENERGY.items(), key=lambda kv: (-kv[1], kv[0])):
+        ing_ja = to_japanese("ingredients", ing_key)
+        if ing_ja in seen_ja or base_energy < 115:
+            continue
+        seen_ja.add(ing_ja)
+        best_owned = owned_best.get(ing_key)
+        if best_owned is not None and best_owned >= 75:
+            continue
+        cands = candidates.get(ing_key) or []
+        if not cands:
+            continue
+        cands.sort(key=lambda c: (c["tier_rank"], c["evolves_to"]))
+        top = cands[0]
+        priorities.append({
+            "ingredient": ing_ja,
+            "base_energy": base_energy,
+            "evolves_to": top["evolves_to"],
+            "tier": top["tier"],
+            "main_skill": top["main_skill"],
+            "owned_score": round(best_owned, 1) if best_owned is not None else None,
+            "appearances": enc_map.get(top["species_key"], {}),
+        })
+    return priorities
+
+
 def analyze(items: Sequence[Mapping[str, Any]], settings: Mapping[str, Any] = {},
             benchmarks: Sequence[Mapping[str, Any]] = (), team_size: int = 5,
             team_plans: Sequence[Mapping[str, Any]] = (),
@@ -166,6 +261,7 @@ def analyze(items: Sequence[Mapping[str, Any]], settings: Mapping[str, Any] = {}
                         "tonight": tonight,
                         # The same candidates merged over every research area.
                         "all_fields": capture_all_fields(tonight),
+                        "ingredient_priorities": capture_ingredient_priorities(items, encounters),
                         "catch_level": int(settings.get("captureLevel") or CAPTURE_LEVEL),
                         "build": capture_plans.get("build"),
                         "sample": bool(capture_plans.get("sample"))}, "quality": quality}
@@ -191,7 +287,9 @@ def capture_species_rows(capture: Mapping[str, Any], items: Sequence[Mapping[str
     ``lucky``) per 10,000 dream shards, comparable with the 育成 tab.
     """
     from .costs import training_cost
+    from .ocr import species_metadata
 
+    meta_by_species = species_metadata()
     # Replaced members are named by their final evolution: the comparison
     # team is the box trained (and evolved) to the target level.
     labels = {item["uid"]: to_japanese("species", item.get("final_evolution") or item.get("species") or "")
@@ -240,10 +338,14 @@ def capture_species_rows(capture: Mapping[str, Any], items: Sequence[Mapping[str
                       f"{best['island']}で週+{weekly:,}" + fit)
         else:
             reason = "理想の個体でも、手持ちを育てた編成を超えない"
+        meta = meta_by_species.get(entry["species"], {})
+        main_skill = to_japanese("mainskills", meta.get("skill") or "") if meta.get("skill") else ""
         rows[entry["species"]] = {
             "species_key": entry["species"], "base_key": entry.get("base"),
             "species": to_japanese("species", entry.get("base") or entry["species"]),
             "evolves_to": to_japanese("species", entry["species"]),
+            "berry": meta.get("berry"),
+            "main_skill": main_skill,
             "line": sorted(line), "specialty": entry.get("specialty"), "target": target,
             "status": status, "island": best["island"], "reason": reason,
             "gain_per_week": weekly,
@@ -257,6 +359,19 @@ def capture_species_rows(capture: Mapping[str, Any], items: Sequence[Mapping[str
             "owned_count": len(owned),
             "owned_score": (round(float(best_owned.get("absolute_score") or 0), 1)
                             if best_owned else None)}
+    # Among berry specialists sharing the same berry, keep only the strongest
+    # species in good/lucky and move weaker same-berry competitors to skip.
+    best_berry: Dict[str, Dict[str, Any]] = {}
+    for row in sorted(rows.values(), key=_capture_order):
+        if row.get("specialty") != "berry" or not row.get("berry") or row["status"] == "skip":
+            continue
+        berry = row["berry"]
+        if berry not in best_berry:
+            best_berry[berry] = row
+        else:
+            leader = best_berry[berry]["evolves_to"]
+            row["status"] = "skip"
+            row["reason"] = f"同きのみの上位（{leader}）を優先するため見送り"
     return rows
 
 

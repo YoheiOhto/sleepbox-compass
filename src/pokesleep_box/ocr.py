@@ -346,6 +346,15 @@ def enrich_with_species_data(items: List[Dict[str, Any]],
         return items
     for item in items:
         ingredients_need_review = "ingredients" in item.get("ocr_missing", [])
+        # Regional forms that share the Japanese display name ("ガーディ" / "ウインディ")
+        # can be told apart reliably from the read main skill.
+        if (item.get("species") in ("GROWLITHE", "ARCANINE")
+                and "main_skill" not in item.get("ocr_missing", [])
+                and item.get("main_skill") == "Skillful Help S"):
+            hisuian = f"{item['species']}_HISUIAN"
+            if hisuian in pokemon_data:
+                item["species"] = hisuian
+                item["species_ja"] = to_japanese("species", hisuian)
         metadata = pokemon_data.get(item.get("species"), {})
         # Box slots aren't captured by OCR (the game screen doesn't show one),
         # so display order follows the National Pokédex number instead of scan

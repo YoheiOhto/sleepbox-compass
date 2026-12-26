@@ -20,6 +20,22 @@ class EngineUnavailable(RuntimeError):
     pass
 
 
+DEFAULT_RECIPE_LEVEL = 60
+
+
+def configured_recipe_level() -> int:
+    """Return recipe level from `config/settings.local.json` (default 60)."""
+    settings_path = Path("config/settings.local.json")
+    if settings_path.exists():
+        try:
+            raw = json.loads(settings_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and raw.get("recipeLevel") is not None:
+                return max(1, min(60, int(raw["recipeLevel"])))
+        except (OSError, ValueError, TypeError):
+            pass
+    return DEFAULT_RECIPE_LEVEL
+
+
 def run_engine(payload: Mapping[str, Any], command: str = "engine/bin/pokesleep-engine",
               on_progress: Optional[Callable[[str], None]] = None) -> Dict[str, Any]:
     executable = Path(command)
@@ -27,32 +43,33 @@ def run_engine(payload: Mapping[str, Any], command: str = "engine/bin/pokesleep-
         raise EngineUnavailable(
             "Neroli’s Labブリッジが未ビルドです。engine/README.mdの手順でセットアップしてください"
         )
-    proc = subprocess.Popen([str(executable)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True)
-    proc.stdin.write(json.dumps(payload, ensure_ascii=False))
-    proc.stdin.close()
-    # The engine writes its full JSON result to stdout only once, at the very
-    # end. Draining it concurrently avoids a deadlock: without a reader, a
-    # large result can fill the stdout pipe buffer and block the child while
-    # we are still waiting on stderr progress lines below.
-    stdout_chunks: List[str] = []
-    reader = threading.Thread(target=lambda: stdout_chunks.append(proc.stdout.read()), daemon=True)
-    reader.start()
-    stderr_lines: List[str] = []
-    last_percent: Dict[str, int] = {}
-    for raw_line in proc.stderr:
-        line = raw_line.rstrip("\n")
-        if line.startswith("PROGRESS ") and on_progress:
-            label, done, total = line.split(" ")[1:]
-            done, total = int(done), int(total)
-            percent = min(100, round(done / total * 100)) if total else 0
-            if last_percent.get(label) != percent:
-                last_percent[label] = percent
-                on_progress(f"{label}: {percent}%（{done}/{total}）")
-        elif line:
-            stderr_lines.append(line)
-    reader.join()
-    proc.wait()
+    if "recipeLevel" not in payload:
+        payload = {**payload, "recipeLevel": configured_recipe_level()}
+    with subprocess.Popen([str(executable)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True) as proc:
+        proc.stdin.write(json.dumps(payload, ensure_ascii=False))
+        proc.stdin.close()
+        # The engine writes its full JSON result to stdout only once, at the very
+        # end. Draining it concurrently avoids a deadlock: without a reader, a
+        # large result can fill the stdout pipe buffer and block the child while
+        # we are still waiting on stderr progress lines below.
+        stdout_chunks: List[str] = []
+        reader = threading.Thread(target=lambda: stdout_chunks.append(proc.stdout.read()), daemon=True)
+        reader.start()
+        stderr_lines: List[str] = []
+        last_percent: Dict[str, int] = {}
+        for raw_line in proc.stderr:
+            line = raw_line.rstrip("\n")
+            if line.startswith("PROGRESS ") and on_progress:
+                label, done, total = line.split(" ")[1:]
+                done, total = int(done), int(total)
+                percent = min(100, round(done / total * 100)) if total else 0
+                if last_percent.get(label) != percent:
+                    last_percent[label] = percent
+                    on_progress(f"{label}: {percent}%（{done}/{total}）")
+            elif line:
+                stderr_lines.append(line)
+        reader.join()
     if proc.returncode:
         raise EngineUnavailable("\n".join(stderr_lines).strip() or "計算エンジンの実行に失敗しました")
     return json.loads("".join(stdout_chunks))
@@ -190,7 +207,7 @@ TRAINING_SCREEN_ITERATIONS = 60
 
 # Role-gap rules. Labels explain a gain; the simulated gain stays the ranking.
 ENERGY_SKILLS = {"Energy For Everyone S", "Energizing Cheer S"}
-HELP_SKILLS = {"Extra Helpful S", "Helper Boost"}
+HELP_SKILLS = {"Extra Helpful S", "Helper Boost", "Skillful Help S"}
 # A team "lacks" favorite berries when fewer members than this carry one.
 FAVORITE_BERRY_MIN = 2
 ROLE_LABELS = ("元気回復", "おてつだい支援", "好物きのみ", "食材", "スキル枠")
